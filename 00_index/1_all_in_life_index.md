@@ -1,9 +1,9 @@
 
-# 我的人生仪表盘
+# 1 我的人生仪表盘  
 
 > 最后更新：`= dateformat(date(today), "yyyy-MM-dd")`
 
-## 🗺️ [route](route_index.md)  
+## 1.1 🗺️ [route](route_index.md)  
 
 ```dataview
 TABLE 年度, 愿景描述
@@ -12,7 +12,7 @@ SORT 创建日期 DESC
 LIMIT 3
 ```
 
-## 📚 [knowledge](knowledge_index.md)  
+## 1.2 📚 [knowledge](knowledge_index.md)  
 
 ``` dataview
 TABLE introduction, start_date
@@ -21,7 +21,7 @@ SORT 日期 DESC
 LIMIT 5
 ```
 
-## 🧰 [tool](tool_index.md)  
+## 1.3 🧰 [tool](tool_index.md)  
 
 ``` dataview
 TABLE 分类, 日期
@@ -30,7 +30,7 @@ SORT 日期 DESC
 LIMIT 5
 ```
 
-## 🚀 [project](project_index.md)  
+## 1.4 🚀 [project](project_index.md)  
 
 ``` dataview
 TABLE 状态, 开始日期, 截止日期, 关联知识

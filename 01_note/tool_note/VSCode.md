@@ -5,10 +5,11 @@ introduction: 轻量级编辑器
 start_date: 2026-10-15
 ---
 
-# 1 简介
+# 1 简介  
 VSCode（Visual Studio Code）是微软开发的一款免费、开源的“代码编辑器”。  
 你可以理解为一个超级智能的记事本——专门用来写代码，但本身不像 Pycharm，IDEA 那样复杂。  
-# 2 用途
+# 2 用途  
+
 - 插件生态：装 Python 插件就支持 Python，装 Java 插件就支持 Java，装 C++ 插件就支持 C++。
 - 内置终端：不用切窗口，直接在 VSCode 里运行命令。
 - 内置 Git：可以提交、拉取、查看历史。
@@ -19,13 +20,16 @@ VSCode（Visual Studio Code）是微软开发的一款免费、开源的“代�
 # 3 插件推荐  
 ## 3.1 background  
 作用：设置 VSCode 中的背景图片。  
+
 1. 设置 background 的 json 文件。
 2. “设置” $\to$ “扩展” $\to$ “background”。
+
 	1. Editor：编辑器，也就是你编写代码的背景。
 	2. Fullscreen：全屏，如果应用这个就不能再写其他的设备了，不然会重叠，这个全屏包括了能够看到的全部界面。
 	3. Panel：面板区，也就是底边的调式输出等地方。
 	4. Sidebar：侧边区，也就是唤出拓展的地方。
-3. 编写 CSS 代码。
+
+3. 编写 CSS 代码。  
 局部布局的背景设置：
 
 ``` json
@@ -60,11 +64,13 @@ VSCode（Visual Studio Code）是微软开发的一款免费、开源的“代�
     "random": false  // 是否随机切换图片。false 表示按顺序切换。
 }
 ```
+
 # 4 快捷键  
 
 ```vtable
 {"rows":[[{"t":"快捷键","rs":1,"cs":1},{"t":"作用","rs":1,"cs":1}],[{"t":"Ctrl + ,","rs":1,"cs":1},{"t":"打开设置","rs":1,"cs":1}],[{"t":"Ctrl + M","rs":1,"cs":1},{"t":"切换 Tab 键移动焦点","rs":1,"cs":1}]]}
 ```
 
-# 5 使用心得
+# 5 使用心得  
+
 - 

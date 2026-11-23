@@ -5,29 +5,32 @@ introduction: ssm 基础
 start_date: 2026-10-15
 ---
 
-# 1 Maven
-## 1-1 简介和入门
-### 1-1-1 Maven 介绍
+# 1 Maven  
+## 1.1 简介和入门  
+### 1.1.1 Maven 介绍  
 Maven 就是个款为 Java 项目构建管理、依赖管理的工具（软件），使用 Maven 可以自动化构建、测试、打包和发布项目，大大提高了开发效率和质量。  
-### 1-1-2 Maven 主要作用理解
+### 1.1.2 Maven 主要作用理解  
+
 1. 场景概念：  
+
    1. 将需要的依赖的信息编写到 Maven 工程的配置文件，Maven 软件就会自动下载并复制这些依赖项到项目中，也会自动下载依赖需要的依赖。确保依赖版本正确无冲突和依赖完整。  
    2. 通过个行构建命令（mvn package）快速项目构建和打包。  
+
 2. 依赖管理：Maven 可以管理项目的依赖，包括自动下载所需依赖库、自动下载依赖需要的依赖并且保证版本没有冲突、依赖版本管理等。  
 3. 构建管理：项目构建是指将源代码、配置文件、资源文件等转化为能够运行或部署的应用程序或库的过程。  
 
 Maven 仓库分为本地仓库、中央仓库和私服（远程仓库）三类，依赖的查找顺序是：本地仓库 → 私服 → 中央仓库。  
-## 1-2 基于 IDEA 的 Maven 工程创建
-### 1-2-1 梳理 Maven 工程 GAVP 属性
+## 1.2 基于 IDEA 的 Maven 工程创建  
+### 1.2.1 梳理 Maven 工程 GAVP 属性  
 Maven 中的 GAVP 是指 Group、ArtifactId、Version、Packaging 等四个属性的缩写。GAV 需要我们在创建项目时指定，P 有默认值，后期通过配置文件修改。有了具体的标识，方便 Maven 软件对项目进行管理和互相引用。  
 GAV 遵循以下规则：  
-1. GroupID 格式：com.{公司/BU}.业务线.[子业务线]，最多四级。  
 
+1. GroupID 格式：com.{公司/BU}.业务线.[子业务线]，最多四级。  
    例：com.taobao.tddl、com.alibaba.sourcing.multilang。  
 2. ArtifactID 格式：产品线名-模块名。  
-
    例：tc-client、uic-api、tair-tool、bookstore。  
 3. Version 版本号格式推荐：主版本号.次版本号.修订号。  
+
    1. 主版本号：当做了不兼容的 API 修改，或者增加了能修改产品方向的新功能。  
    2. 次版本号：当做了向下兼容的功能新增（新增类、接口等）。  
    3. 修订号：修复 bug、没有修改方法签名的功能加强，保持 API 兼容性。  
@@ -35,14 +38,16 @@ GAV 遵循以下规则：
    例：初始 - 1.0.0、修改 - 1.0.1、功能调整 - 1.1.1 等。  
 Packaging 定义规则：  
 指示将项目打包为什么类型的文件，IDEA 根据 Packaging 值，识别 maven 项目类型。  
+
 - packaging 属性为 jar（默认值），代表普通的 Java 工程，打包以后是 .jar 结尾的文件。  
 - packaging 属性为 war，代表 Java 的 Web 工程，打包以后 .war 结尾的文件。  
 - packaging 属性为 pom，代表不会打包，用来做继承的父工程。  
 
-### 1-2-2 IDEA 构建 Maven
+### 1.2.2 IDEA 构建 Maven  
 
 > 注意：此处省略了 Version，直接给了一个默认值 `<version>1.0-SNAPSHOT</version>`。  
 > 手动创建 Web 项目：  
+>
 > 1. 创建一个 JavaSE Maven 工程。  
 > 2. 补全文件结构 main、webapp、WEB-INF、web.xml。  
 > 3. pom.xml 中 packaging 改为 war。  
@@ -52,11 +57,12 @@ Packaging 定义规则：
 > 2. 创建一个 JavaSE Maven 工程。  
 > 3. Maven 工程 - 右键 - JBLJavaToWeb。  
 
-## 1-3 Maven 核心功能依赖和构建管理
-### 1-3-1 依赖管理和配置
+## 1.3 Maven 核心功能依赖和构建管理  
+### 1.3.1 依赖管理和配置  
 通过定义 POM 文件，Maven 能够自动解析项目的依赖关系，并通过 Maven 仓库自动下载和管理依赖，从而避免了手动下载和管理依赖的繁琐工作和可能引发的版本冲突问题。  
-### 1-3-2 依赖传递和冲突
+### 1.3.2 依赖传递和冲突  
 当我们引入一个库或框架时，构建工具（Maven、Gradle）会自动解析和加载其所有的直接和间接依赖，确保这些依赖都可用。  
+
 1. 减少重复依赖。  
 2. 自动管理依赖。  
 3. 确保依赖版本正确性。  
@@ -64,21 +70,25 @@ Packaging 定义规则：
 依赖传递：导入依赖，会自动导入依赖的依赖（compile 依赖），简化依赖的导入，确保依赖的根本无冲突。  
 依赖冲突：发现已经存在依赖（重复依赖）会终止依赖传递！避免循环依赖和重复依赖的问题！  
 依赖冲突发生场景：重复依赖！  
-### 1-3-3 依赖导入失败场景和解决方案
+### 1.3.3 依赖导入失败场景和解决方案  
 问题：  
+
 1. 下载依赖时出现网络故障或仓库服务器宕机等原因，导致无法连接至 Maven 仓库，从而无法下载依赖。  
 2. 依赖项的版本号或配置文件中的版本号错误，或者依赖项没有正确定义，导致 Maven 下载的依赖项目与实际需要的不个致，从而引发错误。  
 3. 本地 Maven 仓库或缓存被污染或损坏，导致 Maven 无法正确地使用现有的依赖项，并且也无法重新下载。  
 
 解决方案：  
+
 1. 检查网络连接和 Maven 仓库服务器状态。  
 2. 确保依赖项的版本号与项目对应的版本号匹配，并检查 POM 文件中的依赖项是否正确。  
 3. 清除本地 Maven 仓库缓存（lastUpdated 文件），因为只要存在 lastUpdated 缓存文件，刷新也不会重新下载。本地仓库中，根据依赖的 gav 属性依次向下查看文件夹，最终删除内部的文件，刷新重新下载即可。  
 
-### 1-3-4 扩展构建管理和插件配置
+### 1.3.4 扩展构建管理和插件配置  
 构建的概念：项目构建是指将源代码、依赖库和资源文件等转换成可执行或可部署的应用程序的过程，在这个过程中包括编译源代码、链接依赖库、打包和部署等多个步骤。  
 清理 - 编译 - 测试 - 报告 - 打包 - 部署。  
+
 1. 命令方式构建：  
+
    - mvn clean：清理编译或打包后端的项目结构、删除 target 文件夹。  
    - mvn compile：编译项目，生成 target 文件。  
    - mvn test：执行测试源码（测试）。  
@@ -88,6 +98,7 @@ Packaging 定义规则：
    - mvn deploy：只打包，上传到 maven 私服仓库（私有部署）。  
 
 > 注意：  
+>
 > 1. 命令执行需要我们进入到项目的根路径 pom.xml 平级目录。  
 > 2. 部署必须是 jar 包形式。  
 
@@ -109,6 +120,7 @@ Packaging 定义规则：
 ```
 
 构建命令周期可以理解成是个组固定构建命令的有序集合，触发周期后的命令，会自动触发周期前的命令！也是个种简化构建的思路！  
+
 1. 清理周期：主要是对项目编译生成文件进行清理 clean。  
 2. 默认周期：定义了真正构建时所需执行的所有步骤，它是生命周期中最核心的部分 compile - test - package - install/deploy。  
 3. 报告周期：site。  
@@ -130,20 +142,22 @@ mvn clean install
 周期 - 包含若干命令 - 包含若干插件。  
 使用周期命令构建、简化构建过程。  
 最终进行构建的是插件。  
-## 1-4 Maven 继承和聚合特性
-### 1-4-1 Maven 工程继承关系
+## 1.4 Maven 继承和聚合特性  
+### 1.4.1 Maven 工程继承关系  
+
 1. 继承概念：  
 
 Maven 继承是指在 Maven 的项目中，让一个项目从另一个项目中继承配置信息的机制。继承可以让我们在多个项目中共享同一个配置信息，简化项目的管理和维护工作。  
 2. 继承作用：  
-
 作用：在父工程中统一管理项目中的依赖信息，进行统一版本管理。  
 它的背景是：  
+
 1. 对一个比较大型的项目进行了模块拆分。  
 2. 一个 project 下面，创建了很多个 module。  
 3. 每一个 module 都需要配置自己的依赖信息。  
 
 它背后的需求是：  
+
 1. 多个模块要使用同一个框架，它们应该是同一个版本，所以整个项目中使用的框架版本需要统一管理。  
 2. 使用框架时所需要的 jar 包组合（或者说依赖信息组合）需要经过长期摸索和反复调试，最终确定一个可用组合，这个耗费很大精力总结出来的方案不应该在新的项目中重新摸索。  
 
@@ -190,11 +204,13 @@ Maven 继承是指在 Maven 的项目中，让一个项目从另一个项目中�
 </dependencies>
 ```
 
-### 1-4-2 Maven 工程聚合关系
+### 1.4.2 Maven 工程聚合关系  
+
 1. 聚合概念：  
 
 Maven 聚合是指将多个项目组织到一个父级项目中，通过被触发父工程的构建统一按顺序触发子工程构建的过程。  
 2. 聚合作用：  
+
    1. 统一管理子项目构建：通过聚合，可以将多个子项目组织在一起，方便管理和维护。  
    2. 优化构建顺序：通过聚合，可以对多个项目进行顺序控制，避免出现构建依赖混乱导致构建失败的情况。  
 3. 聚合语法：  
@@ -207,23 +223,25 @@ Maven 聚合是指将多个项目组织到一个父级项目中，通过被触�
 </modules>
 ```
 
-# 2 SpringFramework
-## 2-1 技术体系结构
-### 2-1-1 总体技术体系
+# 2 SpringFramework  
+## 2.1 技术体系结构  
+### 2.1.1 总体技术体系  
+
 1. 单一架构：  
 
 一个项目，一个工程，导出为一个 war 包，在一个 Tomcat 上运行。也叫 all in one。  
 单一架构，项目主要应用技术框架：Spring、SpringMVC、Mybatis。  
 
-![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%20840dff07f8853363.png)  
+![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%20840dff07f8853363.png)
 
 2. 分布式架构：  
 
 一个项目（对应 IDEA 中的一个 project），拆分成很多个模块，每个模块是一个 IDEA 中的一个 module，每一个工程都是运行在自己的 Tomcat 上，模块之间可以互相调用，每一个模块内部可以看成是一个架构的应用。  
 分布式架构、项目主要应用技术框架：SpringBoot（SSM）、SpringCloud，中间件等。  
-### 2-1-2 框架概念和理解
+### 2.1.2 框架概念和理解  
 框架（Framework）是一个集成了基本结构、规范、设计模式、编程语言和程序库等基础组件的软件系统，它可以用来构建更高级别的应用程序。框架的设计和实现旨在解决特定领域中的常见问题，帮助开发人员更高效、更稳定地实现软件开发目标。  
 框架的优点包括以下几点：  
+
 1. 提高开发效率。  
 2. 降低开发成本。  
 3. 提高应用程序的稳定性。  
@@ -231,43 +249,46 @@ Maven 聚合是指将多个项目组织到一个父级项目中，通过被触�
 
 站在文件结构的角度理解框架，可以将框架总结：框架 = jar包 + 配置文件。  
 常见的单一框架 JavaEE 项目框架演进，从 SSH、SSH2 过渡到了 SSM：SpringMVC、Spring、MyBatis。  
-## 2-2 SpringFramework 介绍
-### 2-2-1 Spring 和 SpringFramework 概念
+## 2.2 SpringFramework 介绍  
+### 2.2.1 Spring 和 SpringFramework 概念  
 Spring 技术栈（全家桶）：广义上的 Spring 泛指以 SpringFramework 为基础的 Spring 技术栈。  
 SpringFramework、Spring MVC、SpringBoot、Spring Cloud、Spring Data、Spring Security 等，其中 Spring Framework 是其他子项目的基础。  
 SpringFramework（基础框架）：狭义上的 Spring 特指 Spring Framework，通常将它称为 Spring 框架。  
-### 2-2-2 SpringFramework 主要功能模块
+### 2.2.2 SpringFramework 主要功能模块  
 Core Container：核心容器，在 Spring 环境下使用任何功能都必须基于 IoC 容器。  
 AOP & Aspects：面向切面编程。  
 TX：声明式事务管理。  
 SpringMVC：提供了面向 Web 应用程序的集成功能。  
-### 2-2-3 SpringFramework 主要优势
+### 2.2.3 SpringFramework 主要优势  
+
 1. 丰富的生态系统。  
 2. 模块化的设计。  
 3. 简化 Java 开发。  
 4. 不断创新和发展。  
 
-## 2-3 Spring IoC 容器和核心概念
-### 2-3-1 组件和组件管理概念
-#### 2-3-1-1 什么是组件
+## 2.3 Spring IoC 容器和核心概念  
+### 2.3.1 组件和组件管理概念  
+#### 2.3.1.1 什么是组件  
 Controller：控制层组件。  
 Service：业务逻辑层组件。  
 Dao：持久化层组件。  
-#### 2-3-1-2 Spring 充当组件管理角色（IoC）
+#### 2.3.1.2 Spring 充当组件管理角色（IoC）  
 组件可以完全交给 Spring 框架进行管理，Spring 框架替代了程序员原有的 new 对象和对象属性赋值等动作。  
 
 > 注意：组件是映射到应用程序中所有可重用组件的 Java 对象，应该是可复用的功能对象。  
+>
 > 1. 组件一定是对象。  
 > 2. 对象不一定是组件。  
 
-#### 2-3-1-3 组件交给 Spring 管理优势
+#### 2.3.1.3 组件交给 Spring 管理优势  
+
 1. 降低了组件之间的耦合性。  
 2. 提高了代码的可重用性和可维护性。  
 3. 方便了配置和管理。  
 4. 交给 Spring 管理的对象（组件），方可享受 Spring 框架的其他功能（AOP、声明式事务管理）等。  
 
-### 2-3-2 Spring IoC 容器和容器实现
-#### 2-3-2-1 普通和复杂容器
+### 2.3.2 Spring IoC 容器和容器实现  
+#### 2.3.2.1 普通和复杂容器  
 普通容器：数组、集合 List、集合 Set。  
 复杂容器：Servlet 容器能够管理 Servlet（init、service、destroy）、Filter、Listener 这样的组件的一生，所以它是一个复杂容器。  
 
@@ -276,12 +297,13 @@ Dao：持久化层组件。
 ```
 
 总结：Spring 管理组件的容器，就是一个复杂容器，不仅存储组件，也可以管理组件之间依赖关系，并且创建和销毁组件等。  
-#### 2-3-2-2 Spring IoC 容器介绍
+#### 2.3.2.2 Spring IoC 容器介绍  
 Spring IoC 容器，负责实例化、配置和组装 bean（组件）。容器通过读取配置元数据来获取有关要实例化、配置和组装组件的指令。配置元数据以 XML、Java 注解或 Java 代码形式表现。它允许表达组成应用程序的组件以及这些组件之间丰富的相互依赖关系。  
-#### 2-3-2-3 Spring IoC 容器具体接口和实现类
+#### 2.3.2.3 Spring IoC 容器具体接口和实现类  
 Spring IoC 容器接口：  
 BeanFactory 接口提供了一种高级配置机制，能够管理任何类型的对象，它是 Spring IoC 容器标准化超接口。  
 ApplicationContext 是 BeanFactory 的子接口，它扩展了以下功能：  
+
 1. 更容易与 Spring 的 AOP 功能集成。  
 2. 消息资源处理（用于国际化）。  
 3. 特定于应用程序给予此接口实现，例如 Web 应用程序的 WebApplicationContext。  
@@ -293,18 +315,19 @@ BeanFactory 提供了配置框架和基本功能，而 ApplicationContext 添加
 ```
 
 Spring 框架提供了多种配置方式：XML 配置方式、注解方式和 Java 配置类方式。  
-### 2-3-3 Spring IoC/DI 概念总结
-#### 2-3-3-1 IoC 容器
+### 2.3.3 Spring IoC/DI 概念总结  
+#### 2.3.3.1 IoC 容器  
 Spring IoC 容器，负责实例化、配置和组装 bean（组件）核心容器。容器通过读取配置元数据来获取有关要实例化、配置和组装组件的指令。  
-#### 2-3-3-2 IoC（Inversion of Control）控制反转
+#### 2.3.3.2 IoC（Inversion of Control）控制反转  
 IoC 主要是针对对象的创建和调用控制而言的，也就是说，当应用程序需要使用一个对象时，不再是应用程序直接创建该对象，而是由 IoC 容器来创建和管理，即控制权由程序转移到 IoC 容器中，也就是"反转"了控制权。  
 这种方式基本上是通过依赖查找的方式来实现的，即 IoC 容器维护着构成应用程序的对象，并负责创建这些对象。  
-#### 2-3-3-3 DI（Dependency Injection）依赖注入
+#### 2.3.3.3 DI（Dependency Injection）依赖注入  
 DI 是指在组件之间传递依赖关系的过程中，将依赖关系在容器内部进行处理，这样就不必在应用程序代码中硬编码对象之间的依赖关系，实现了对象之间的解耦合，在 Spring 中，DI 是通过 XML 配置文件或注解的方式实现的。  
 它提供了三种形式的依赖注入：构造函数注入、Setter 方法注入和接口注入。  
-## 2-4 Spring IoC 实践和应用
-### 2-4-1 Spring IoC/DI 实现步骤
-#### 2-4-1-1 基于 XML 的 IoC 配置
+## 2.4 Spring IoC 实践和应用  
+### 2.4.1 Spring IoC/DI 实现步骤  
+#### 2.4.1.1 基于 XML 的 IoC 配置  
+
 1. 配置元数据：  
 
 基于 XML 的配置元数据的基本结构：  
@@ -322,13 +345,13 @@ DI 是指在组件之间传递依赖关系的过程中，将依赖关系在容�
 
 Spring IoC 容器管理一个或多个组件，这些组件是使用你提供给容器的配置元数据（例如，以 XML `<bean/>` 定义的形式）创建的。  
 `<bean/>` 标签 == 组件信息声明。  
+
 1. id 属性是标志单个 Bean 定义的字符串。  
 2. class 属性定义 Bean 的类型并使用完全限定的类名。  
 2. 实例化 IoC 容器：  
 
 提供给 ApplicationContext 构造函数的位置路径是资源字符串地址，允许容器从各种外部资源（如本地文件系统、Java CLASSPATH 等）加载配置元数据。  
 3. 获取 Bean（组件）：  
-
 ApplicationContext 是一个高级工厂的接口，能够维护不同 bean 及其依赖项的注册表，通过使用 T getBean(String name, `Class<T>` requiredType)，您可以检索 bean 的实例。  
 
 ```java
@@ -367,6 +390,7 @@ List<String> userList = service.getUsernameList();
 4. 基于无参构造：  
 
 当通过构造函数方法创建一个 bean（组件对象）时，所有普通类都可以由 Spring 使用并与之兼容，也就是说，正在开发的类不需要实现任何特定的接口或以特定的方式进行编码，只需指定 Bean 类信息就足够了，但是，默认情况下，我们需要一个默认（空）构造函数。  
+
 1. 准备组件类：  
 
 ```java
@@ -395,6 +419,7 @@ public class HappyComponent {
 5. 基于静态工厂方法实例化：  
 
 除了使用构造函数实例化对象，还有一类是通过工厂模式实例化对象，接下来我们讲解如何定义使用静态工厂方法创建 Bean 的配置。  
+
 1. 准备组件类：  
 
 ```java
@@ -443,12 +468,14 @@ public class DefaultServiceLocator {
 1. factory-bean 属性：指定当前容器中工厂 Bean 的名称。  
 2. factory-method：指定实例工厂方法名。注意，实例方法必须是非 static 的。  
 
-#### 2-4-1-2 依赖注入配置 DI
+#### 2.4.1.2 依赖注入配置 DI  
+
 1. 目标：  
 
 通过配置文件，实现 IoC 容器中 Bean 之间的引用（依赖注入 DI 配置）。  
 主要涉及注入场景，基于构造函数的依赖注入和基于 Setter 的依赖注入。  
 2. 基于构造函数的依赖注入（单个构造参数）：  
+
 1. 介绍：  
 
 基于构造函数的 DI 是通过容器调用具有多个参数的构造函数来完成的，每个参数表示一个依赖项。  
@@ -585,7 +612,8 @@ public class SimpleMovieLister {
 
 > 注意：引用其他 bean，使用 ref 属性，直接注入基本类型值，使用 value 属性。  
 
-#### 2-4-1-3 IoC 容器创建和使用
+#### 2.4.1.3 IoC 容器创建和使用  
+
 1. 介绍：  
 
 想要配置文件中声明组件类信息真正的进行实例化成 Bean 对象和形成 Bean 之间的引用关系，我们需要声明 IoC 容器对象，读取配置文件，实例化组件和关系维护的过程都是在 IoC 容器中实现。  
@@ -634,7 +662,8 @@ public void getBeanFromIoC() {
 }
 ```
 
-#### 2-4-1-4 组件（Bean）作用域和周期方法配置
+#### 2.4.1.4 组件（Bean）作用域和周期方法配置  
+
 1. 组件周期方法配置：  
 1. 周期方法概念：  
 
@@ -689,12 +718,14 @@ public class JavaBean {
 <bean id="javaBean" class="com.prokyhoof.ioc04.JavaBean" scope="singleton"/>
 ```
 
-#### 2-4-1-5 FactoryBean 特征和使用
+#### 2.4.1.5 FactoryBean 特征和使用  
+
 1. FactoryBean 简介：  
 
 FactoryBean 接口是 Spring IoC 容器实例化逻辑的可插拔特点。  
 用于配置复杂的 Bean 对象，可以将创建过程存储在 FactoryBean 的 getObject 方法。  
 `FactoryBean<T>` 接口提供三种方法：  
+
 1. T getObject()：返回此工厂创建的对象的实例，该返回值会被存储到 IoC 容器。  
 2. boolean isSingleton()：如果此 Factory 返回单例，则返回 true，否则返回 false，此方法的默认实现返回 true（注意，lombok 插件使用，可能会影响效果）。  
 3. Class<?> getObjectType()：返回 getObject() 方法返回的对象类型，如果事先不知道类型，则返回 null。  
@@ -750,8 +781,9 @@ FactoryBean 是 Spring 中一种特殊的 Bean，可以在 getObject() 工厂方
 一般情况下，整合第三方框架，都是通过定义 FactoryBean 实现。  
 BeanFactory 是 Spring 框架的基础，其作为一个顶级接口定义了容器的基本行为，例如管理 Bean 的生命周期、配置文件的加载和解析，Bean 的装配和依赖注入等。BeanFactory 接口提供了访问 Bean 的方式，例如 getBean() 方法获取指定的 Bean 实例。它可以从不同的来源（例如 MySQL 数据库、XML 文件、Java 配置类等）获取 Bean 定义、并将其转换为 Bean 实例。同时，BeanFactory 还包含很多子类（例如，ApplicationContext 接口）提供了额外的强大功能。  
 总得来说，FactoryBean 和 BeanFactory 的区别主要在于前者是用于创建 Bean 的接口，它提供了更加灵活的初始化定制功能，而后者是用于管理 Bean 的架构基础接口，提供了基本的容器功能和 Bean 生命周期管理。  
-#### 2-4-1-6 基于 XML 方式整合三层架构组件
+#### 2.4.1.6 基于 XML 方式整合三层架构组件  
 将三层架构中的 Controller、Service、Dao 组件全部声明到 xml 配置文件中，通过 ref 引用完成组件之间的依赖注入，这是 SSM（SpringMVC + Spring + MyBatis）整合前的纯 Spring 三层搭建方式。  
+
 1. 准备组件类：  
 
 ```java
@@ -820,13 +852,14 @@ controller.save();
 
 > 注意：三层架构中每一层只依赖自己的下一层，依赖关系通过 setter 注入维护，后续整合 MyBatis 时，Dao 层会替换为 MyBatis 的 Mapper 实现。  
 
-### 2-4-2 基于注解方式管理 Bean
-#### 2-4-2-1 注解理解
+### 2.4.2 基于注解方式管理 Bean  
+#### 2.4.2.1 注解理解  
 和 XML 配置文件一样，注解本身并不能执行，注解本身仅仅只是做一个标记，具体的功能是框架检测到注解标记的位置，然后针对这个位置按照注解标记的功能来执行具体操作。  
 本质上，所有一切的操作都是 Java 代码来完成的，XML 和注解只是告诉框架中的 Java 代码如何执行。  
-#### 2-4-2-2 扫描理解
+#### 2.4.2.2 扫描理解  
 Spring 为了知道程序员在哪些地方标记了什么注解，就需要通过扫描的方式，来进行检测。然后根据注解进行后续操作。  
-#### 2-4-2-3 准备 Spring 项目和组件
+#### 2.4.2.3 准备 Spring 项目和组件  
+
 1. 准备项目 pom.xml：  
 
 ```xml
@@ -873,7 +906,8 @@ Dao 组件：
 public class XxxDao {}
 ```
 
-#### 2-4-2-4 组件添加标记注解
+#### 2.4.2.4 组件添加标记注解  
+
 1. 组件标记注解和区别：  
 
 Spring 提供了以下多个注解，这些注解可以直接标注在 Java 类上，将它们定义成 SpringBean。  
@@ -887,7 +921,7 @@ Spring 提供了以下多个注解，这些注解可以直接标注在 Java 类�
 
 > 注意：虽然他们本质上一样，但是为了代码的可读性，程序结构严谨，不能乱标记。  
 
-#### 2-4-2-5 配置文件确定扫描范围
+#### 2.4.2.5 配置文件确定扫描范围  
 情况 1：基本扫描配置：  
 
 ```xml
@@ -924,7 +958,7 @@ Spring 提供了以下多个注解，这些注解可以直接标注在 Java 类�
 </context:component-scan>
 ```
 
-#### 2-4-2-6 组件 BeanName 问题
+#### 2.4.2.6 组件 BeanName 问题  
 在我们使用 XML 方式管理 Bean 的时候，每个 Bean 都有一个唯一标识——id 属性的值，便于在其他地方引用，现在使用注解后，每个组件仍然应该有一个唯一标识。  
 默认情况：  
 类名首字母小写就是 Bean 的 id。例如：SoldierController 类对应的 Bean 的 id 就是 soldierController。  
@@ -936,7 +970,8 @@ public class SoldierController {}
 ```
 
 当注解中只设置一个属性时，value 属性的属性名可以省略。  
-#### 2-4-2-7 组件（Bean）作用域和周期方法注解
+#### 2.4.2.7 组件（Bean）作用域和周期方法注解  
+
 1. 组件周期方法配置：  
 1. 周期方法概念：  
 
@@ -993,7 +1028,8 @@ public class BeanOne {
 }
 ```
 
-#### 2-4-2-8 Bean 属性赋值：引用类型自动装配（DI）
+#### 2.4.2.8 Bean 属性赋值：引用类型自动装配（DI）  
+
 1. 设定场景：  
 1. SoldierController 需要 SoldierService。  
 2. SoldierService 需要 SoldierDao。  
@@ -1046,7 +1082,6 @@ public class SoldierDao {
 
 在成员变量上直接标记 @Autowired 注解即可，不需要提供 setXxx() 方法。  
 3. 佛系装配：  
-
 给 @Autowired 注解设置 required = false 属性表示：能装就装，装不上就不装，但是实际开发时，基本上所有需要装配的地方都是必须装配的。  
 
 ```java
@@ -1063,8 +1098,9 @@ public class SoldierController {
 
 JSR（Java Specification Requests）是 Java 平台标准化进程中的一种技术规范，而 JSR 注解是其中一部分重要的内容。  
 
-![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%209ed89dbd303bda94.png)  
-![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%2047782c4287f71813.png)  
+![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%209ed89dbd303bda94.png)
+
+![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%2047782c4287f71813.png)
 
 @Resource 注解属于 JDK 扩展包，所以不在 JDK 当中，需要额外引入以下依赖（高于 JDK11 或低于 JDK8 需要引入以下依赖）：  
 
@@ -1089,7 +1125,7 @@ public class XxxController {
 }
 ```
 
-#### 2-4-2-9 Bean 属性赋值：基本类型属性赋值（DI）
+#### 2.4.2.9 Bean 属性赋值：基本类型属性赋值（DI）  
 @Value 通常用于注入外部化属性。  
 声明外部配置 application.properties：  
 
@@ -1125,10 +1161,10 @@ public class CommonComponent {
 }
 ```
 
-### 2-4-3 基于配置类方法管理 Bean
-#### 2-4-3-1 完全注解开发理解
+### 2.4.3 基于配置类方法管理 Bean  
+#### 2.4.3.1 完全注解开发理解  
 Spring 完全注解配置（Fully Annotation-based Configuration）是指通过 Java 配置类代码来配置 Spring 应用程序，使用注解来替代原本在 XML 配置文件中的配置，相对于 XML 配置，完全注解配置具有更强的类型安全性和更好的可读性。  
-#### 2-4-3-2 配置类和扫描注解
+#### 2.4.3.2 配置类和扫描注解  
 
 ```java
 // 添加@Configuration代表配置类
@@ -1162,7 +1198,7 @@ iocContainerAnnotation.refresh();
 @ComponentScan(basePackage = {"包","包"}) 替代 `<context:component-scan>` 标签实现注解扫描。  
 @PropertySource("classpath:配置文件地址") 替代 `<context:property-placeholder>` 标签。  
 配合 IoC/DI 注解：可以进行完整注解开发。  
-#### 2-4-3-3 @Bean 定义组件
+#### 2.4.3.3 @Bean 定义组件  
 
 ```java
 @ComponentScan(value = {"com.prokyhoof.ioc_01", "com.prokyhoof.ioc_02"})
@@ -1192,7 +1228,8 @@ public class JavaConfiguration {
 }
 ```
 
-#### 2-4-3-4 高级特性：@Bean 注解细节
+#### 2.4.3.4 高级特性：@Bean 注解细节  
+
 1. @Bean 生成 BeanName 问题：  
 
 @Bean 注解源码：  
@@ -1226,7 +1263,7 @@ Bean 属性指定：initMethod/destroyMethod 指定。
 问题 4：如何引用其他的 ioc 组件。  
 直接调用对方的 Bean 方法即可。  
 直接形参变量进行引入，要求必须有对应的组件，如果有多个形参名，组件 id 标识即可。  
-#### 2-4-3-5 高级特性：@Import 扩展
+#### 2.4.3.5 高级特性：@Import 扩展  
 @Import 注解允许从另一个配置类加载 @Bean 定义。  
 
 ```java
@@ -1260,22 +1297,25 @@ public static void main(String[] args) {
 ```
 
 此方法简化了容器实例化，因为只需要处理一个类，而不是要求在构建期间记住可能大量的 @Configuration 类。  
-### 2-4-4 三种配置方式总结
-#### 2-4-4-1 XML 方式配置总结
+### 2.4.4 三种配置方式总结  
+#### 2.4.4.1 XML 方式配置总结  
+
 1. 所有内容写到 xml 格式配置文件中。  
 2. 声明 bean 通过 `<bean>` 标签。  
 3. `<bean>` 标签包含基本信息（id、class）和属性信息 `<property name value/ref>`。  
 4. 引入外部的 properties 文件可以通过 `<context:property-placeholder>`。  
 5. IoC 具体容器实现选择 ClassPathXmlApplicationContext 对象。  
 
-#### 2-4-4-2 XML + 注解方式配置总结
+#### 2.4.4.2 XML + 注解方式配置总结  
+
 1. 注解负责标记 IoC 的类和进行属性装配。  
 2. xml 文件依然需要，需要通过 `<context:component-scan>` 标签指定注解范围。  
 3. 标记 IoC 注解：@Component、@Service、@Controller、@Repository。  
 4. 标记 DI 注解：@Autowired、@Qualifier、@Resource、@Value。  
 5. IoC 具体容器实现选择 ClassPathXmlApplicationContext 对象。  
 
-#### 2-4-4-3 完全注解方式配置总结
+#### 2.4.4.3 完全注解方式配置总结  
+
 1. 完全注解方式指的是去掉 xml 文件，使用配置类 + 注解实现。  
 2. xml 文件替换成使用 @Configuration 注解标记的类。  
 3. 标记 IoC 注解：@Component、@Service、@Controller、@Repository。  
@@ -1285,7 +1325,8 @@ public static void main(String[] args) {
 7. `<bean>` 标签使用 @Bean 注解和方法实现。  
 8. IoC 具体容器实现选择 AnnotationConfigApplicationContext 对象。  
 
-### 2-4-5 整合 Spring5-Junit5 搭建测试环境
+### 2.4.5 整合 Spring5-Junit5 搭建测试环境  
+
 1. 导入相关依赖：  
 
 ```xml
@@ -1318,11 +1359,11 @@ public class Junit5IntegrationTest {
 }
 ```
 
-## 2-5 Spring AOP 面向切面编程
-### 2-5-1 解决技术代理模式
-#### 2-5-1-1 代理模式
+## 2.5 Spring AOP 面向切面编程  
+### 2.5.1 解决技术代理模式  
+#### 2.5.1.1 代理模式  
 二十三种设计模式中的一种，属于结构型模式。它的作用就是通过提供一个代理类，让我们在调用目标方法的时候，不再是直接对目标方法进行调用，而是通过代理类间接调用。让不属于目标方法核心逻辑的代码从目标方法中剥离出来——解耦。调用目标方法时先调用代理对象的方法，减少对目标方法的调用和打扰，同时让附加功能能够集中在一起也有利于统一维护。  
-#### 2-5-1-2 静态代理
+#### 2.5.1.2 静态代理  
 主动创建代理类。  
 
 ```java
@@ -1345,8 +1386,9 @@ public class CalculatorStaticProxy implements Calculator {
 ```
 
 静态代理确实实现了解耦，但是由于代码都是写死的，完全不具备任何的灵活性，就拿日志功能来说，将来其他地方也需要附加日志，那还得再声明更多个静态代理类，那就产生了大量重复的代码，日志功能还是分散的，没有统一管理。  
-#### 2-5-1-3 动态代理
+#### 2.5.1.3 动态代理  
 动态代理技术分类：  
+
 1. JDK 动态代理：JDK 原生的实现方式，需要被代理的目标类必须实现接口，会根据目标类的接口动态生成一个代理对象。代理对象和目标对象有相同的接口。  
 2. cglib：通过继承被代理的目标类实现代理，所以不需要目标类实现接口。  
 
@@ -1386,16 +1428,17 @@ public class ProxyFactory {
 }
 ```
 
-### 2-5-2 面向切面编程思维（AOP）
-#### 2-5-2-1 面向切面编程思想 AOP
+### 2.5.2 面向切面编程思维（AOP）  
+#### 2.5.2.1 面向切面编程思想 AOP  
 AOP（Aspect Oriented Programming）面向切面编程。  
-#### 2-5-2-2 AOP 术语名词介绍
+#### 2.5.2.2 AOP 术语名词介绍  
+
 1. 横切关注点：  
 
 从每个方法中抽取出来的同一类非核心业务。在同一个项目中，我们开始使用多个横切关注点对相关方法进行多个不同方面的增强。  
 2. 通知（增强）：  
-
 每一个横切关注点上要做的事情都需要写一个方法来实现，这样的方法就叫通知方法。  
+
 1. 前置通知：在被代理的目标方法前执行。  
 2. 返回通知：在被代理的目标方法成功结束后执行。  
 3. 异常通知：在被代理的目标方法异常结束后执行。  
@@ -1405,36 +1448,33 @@ AOP（Aspect Oriented Programming）面向切面编程。
 这也是一个纯逻辑概念，不是语法定义的。  
 指那些被拦截到的点。在 Spring 中，可以被动态代理拦截目标类的方法。  
 4. 切入点 PointCut：  
-
 定位连接点的方式，或者可以理解成被选中的连接点。  
 是一个表达式，比如 execution()。符合条件的每个方法都是一个具体的连接点。  
 5. 切面 Aspect：  
-
 切入点和通知的结合。是一个类。  
 6. 目标 Target：  
-
 被代理的目标对象。  
 7. 代理 Proxy：  
-
 向目标对象应用通知之后创建的代理对象。  
 8. 织入：  
-
 指把通知应用到目标上，生成代理对象的过程。可以在编译期织入，也可以在运行期织入，Spring 采用后者。  
-### 2-5-3 Spring AOP 框架介绍和关系梳理
+### 2.5.3 Spring AOP 框架介绍和关系梳理  
+
 1. AOP 一种区别于 OOP 的编程思维，用来完善和解决 OOP 的非核心代码冗余和不方便统一维护问题。  
 2. 代理技术（动态代理 | 静态代理）是实现 AOP 思维编程的具体技术，但是自己使用动态代理实现代码比较繁琐。  
 3. Spring AOP 框架，基于 AOP 编程思维，封装动态代理技术，简化动态代理技术实现的框架！Spring AOP 内部帮助我们实现动态代理，我们只需写少量的配置，指定生效范围即可，即可完成面向切面思维编程的实现。  
 
-### 2-5-4 Spring AOP 基于注解方式实现和细节
-#### 2-5-4-1 Spring AOP 底层技术组成
+### 2.5.4 Spring AOP 基于注解方式实现和细节  
+#### 2.5.4.1 Spring AOP 底层技术组成  
 
-![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%209a44fd5c25773cfb.png)  
+![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%209a44fd5c25773cfb.png)
 
 1. 动态代理（InvocationHandler）：JDK 原生的实现方式，需要被代理的目标类必须实现接口，因为这个技术要求代理对象和目标对象实现同样的接口。  
 2. cglib：通过继承被代理的目标类实现代理，所以不需要目标类实现接口。  
 3. AspectJ：早期的 AOP 实现的框架，Spring AOP 借用了 AspectJ 中的 AOP 注解。  
 
-#### 2-5-4-2 初步实现
+#### 2.5.4.2 初步实现  
+
 1. 加入依赖：  
 
 ```xml
@@ -1509,10 +1549,12 @@ public class LogAdvice {
 }
 ```
 
-#### 2-5-4-3 获取通知细节信息
+#### 2.5.4.3 获取通知细节信息  
+
 1. JoinPoint 接口：  
 
 需要获取方法签名、传入的实参等信息时，可以在通知方法声明 JoinPoint 类型的形参。  
+
 1. JoinPoint 接口通过 getSignature() 方法获取目标方法的签名（方法声明时的完整信息）。  
 2. 通过目标方法签名对象获取方法名。  
 3. 通过 JoinPoint 对象获取外界调用目标方法时传入的实参列表组成的数组。  
@@ -1574,22 +1616,23 @@ public void printLogAfterCoreException(JoinPoint joinPoint, Throwable targetMeth
 }
 ```
 
-#### 2-5-4-4 切点表达式语法
+#### 2.5.4.4 切点表达式语法  
+
 1. 切点表达式作用：  
 
 AOP 切点表达式（Pointcut Expression）是一种用于指定切点的语言，它可以通过定义匹配规则，来选择需要被切入的目标对象。  
 2. 切点表达式语法：  
 
-![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%2094ea0ea4238a20a2.png)  
+![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%2094ea0ea4238a20a2.png)
 
-#### 2-5-4-5 重用（提取）切点表达式
+#### 2.5.4.5 重用（提取）切点表达式  
 
 ```java
 @Pointcut("execution(* com.prokyhoof.service.impl.*.*(..))")
 public void pc() {}
 ```
 
-#### 2-5-4-6 环绕通知
+#### 2.5.4.6 环绕通知  
 
 ```java
 @Component
@@ -1615,29 +1658,33 @@ public class TxAroundAdvice {
 }
 ```
 
-#### 2-5-4-7 切面优先级设置
+#### 2.5.4.7 切面优先级设置  
 相同目标方法上同时存在多个切面时，切面的优先级控制切面的内外嵌套顺序。  
+
 1. 优先级高的切面：外面。  
 2. 优先级低的切面：里面。  
 
 使用 @Order 注解可以控制切面的优先级。  
+
 1. @Order（较小的数）：优先级高。  
 2. @Order（较大的数）：优先级低。  
 
-## 2-6 Spring 声明式事务
-### 2-6-1 声明式事务概念
-#### 2-6-1-1 编程式事务
+## 2.6 Spring 声明式事务  
+### 2.6.1 声明式事务概念  
+#### 2.6.1.1 编程式事务  
 编程式事务是指手动编写程序来管理事务，即通过编写代码的方式直接控制事务的提交和回滚，在 Java 中，通常使用事务管理器（如 Spring 中的 PlatformTransactionManager）来实现编程式事务。  
 编程式事务的主要优点是灵活性高，可以按照自己的需要来控制事务的粒度、模式等等，但是，编写大量的事务控制代码容易出现问题，对代码的可读性和可维护性有一定影响。  
-#### 2-6-1-2 声明式事务
+#### 2.6.1.2 声明式事务  
 声明式事务是指使用注解或 XML 配置的方法来控制事务的提交和回滚。  
 开发者只需要添加配置即可，具体事务的实现由第三方框架实现，避免我们直接进行事务操作。  
 使用声明式事务可以将事务的控制和业务逻辑分离开来，提高代码的可读性和可维护性。  
 区别：  
+
 1. 编程式事务需要手动编写代码来管理事务。  
 2. 而声明式事务可以通过配置文件或注解来控制事务。  
 
-#### 2-6-1-3 Spring 事务管理器
+#### 2.6.1.3 Spring 事务管理器  
+
 1. 声明式事务对应依赖：  
 1. spring-tx：包含声明式事务实现的基本规定（事务管理器规范接口和事务增强等等）。  
 2. spring-jdbc：包含 DataSource 方法事务管理器实现类 DataSourceTransactionManager。  
@@ -1645,19 +1692,20 @@ public class TxAroundAdvice {
 2. 事务管理器接口 PlatformTransactionManager：  
 
 Spring 框架中事务管理的核心接口是 PlatformTransactionManager，它定义了事务的开启、提交、回滚等基本操作。  
-### 2-6-2 基于注解的声明式事务
+### 2.6.2 基于注解的声明式事务  
 
-![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%20306cf72a75d9fe86.png)  
+![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringFramework%20image%20306cf72a75d9fe86.png)
 
 我们现在使用的事务管理器是 org.springframework.jdbc.datasource.DataSourceTransactionManager，将来整合 JDBC 方式、JdbcTemplate 方式、Mybatis 方式的事务实现。  
 DataSourceTransactionManager 类中的主要方法：  
+
 1. doBegin()：开启事务。  
 2. doSuspend()：挂起事务。  
 3. doResume()：恢复挂起的事务。  
 4. doCommit()：提交事务。  
 5. doRollback()：回滚事务。  
 
-#### 2-6-2-1 事务实现
+#### 2.6.2.1 事务实现  
 
 ```java
 @Configuration
@@ -1694,7 +1742,8 @@ public class StudentService {
 }
 ```
 
-#### 2-6-2-2 事务属性：只读
+#### 2.6.2.2 事务属性：只读  
+
 1. 只读介绍：  
 
 对一个查询操作来说，如果我们把它设置成只读，就能够明确告诉数据库，这个操作不涉及写操作，这样数据库就能够针对查询操作来进行优化。  
@@ -1712,7 +1761,8 @@ Caused by: java.sql...Queries leading to data modification are not allowed。
 
 > 注意：一般情况下，都是通过类添加注解添加事务，类下的所有方法都是事务，查询方法可以通过再次添加注解，设置为只读模式，提高效率。  
 
-#### 2-6-2-3 超时时间
+#### 2.6.2.3 超时时间  
+
 1. 需求：  
 
 事务在执行过程中，有可能因为遇到某些问题，导致程序卡住，从而长时间占用数据库资源，而长时间占用资源，大概率是因为程序运行出现了问题（可能是 Java 程序或 MySQL 数据库或网络连接等）。  
@@ -1740,7 +1790,7 @@ public class StudentService {
 }
 ```
 
-#### 2-6-2-4 事务异常指定
+#### 2.6.2.4 事务异常指定  
 指定异常回滚和指定异常不回滚。  
 默认情况下，指定发生运行时异常（RuntimeException）事务才会回滚。  
 我们可以指定 Exception 异常来控制所有异常都回滚。  
@@ -1754,10 +1804,12 @@ public void changeInfo() throws FileNotFoundException {
 }
 ```
 
-#### 2-6-2-5 事务隔离级别
+#### 2.6.2.5 事务隔离级别  
+
 1. 事务隔离级别：  
 
 数据库事务的隔离级别是指在多个事务并发执行时，数据系统为了保证数据一致性所遵循的规定。  
+
 1. 读未提交（Read Uncommitted）：事务可以读取未被提交的数据，容易产生脏读、不可重复读和幻读等问题，实现简单但不太安全，一般不用。  
 2. 读已提交（Read Committed）：事务只能读取已经提交的数据，可以避免脏读问题，但可能引发不可重复读和幻读（推荐）。  
 3. 可重复读（Repeatable Read）：在一个事务中，相同的查询将返回相同的结果集，不管其他事务对数据做了什么修改，可以避免脏读和不可重复读，但仍有幻读的问题。  
@@ -1776,7 +1828,8 @@ public class StudentService {
 }
 ```
 
-#### 2-6-2-6 事务传播行为
+#### 2.6.2.6 事务传播行为  
+
 1. 事务传播行为要研究的问题：  
 
 ```java
@@ -1801,11 +1854,12 @@ propagation 属性的可选值由 org.springframework.transaction.Propagation �
 
 > 注意：在同一个类中，对于 @Transactional 注解的方法调用，事务传播行为不会生效。这是因为 Spring 框架中使用代理模式实现事务机制，在同一个类中的方法调用并不经过代理，而是通过对象的方法调用，因此 @Transactional 注解的设置不会被代理捕获，也就不会产生任何事务传播行为的效果。
 
-# 3 MyBatis
-## 3-1 MyBatis 简介
-### 3-1-1 简介
+# 3 MyBatis  
+## 3.1 MyBatis 简介  
+### 3.1.1 简介  
 MyBatis 是一款优秀的持久层框架，它支持自定义 SQL、存储过程以及高级映射。MyBatis 免除了几乎所有的 JDBC 代码以及设置参数和获取结果集的工作。MyBatis 可以通过简单的 XML 或注解来配置和映射原始类型、接口和 POJO（Plain Old Java Objects，普通老式 Java 对象）为数据库中的记录。  
-### 3-1-2 快速入门
+### 3.1.2 快速入门  
+
 1. 依赖导入 pom.xml：  
 
 ```xml
@@ -1858,6 +1912,7 @@ public interface EmployeeMapper {
 ```
 
 > 注意：  
+>
 > 1. 方法名和 SQL 的 id 一致。  
 > 2. 方法返回值和 resultType 一致。  
 > 3. 方法的参数和 SQL 的参数一致。  
@@ -1895,11 +1950,11 @@ public class MyBatisTest {
 }
 ```
 
-## 3-2 MyBatis 基本使用
-### 3-2-1 向 SQL 语句传参
-#### 3-2-1-1 MyBatis 日志输出配置
+## 3.2 MyBatis 基本使用  
+### 3.2.1 向 SQL 语句传参  
+#### 3.2.1.1 MyBatis 日志输出配置  
 [MyBatis 3 | 配置 - mybatis](https://mybatis.org/mybatis-3/zh_CN/configuration.html)  
-#### 3-2-1-2 #{} 形式
+#### 3.2.1.2 #{} 形式  
 
 ```xml
 <mapper namespace="com.prokyhoof.mapper.EmployeeMapper">
@@ -1911,30 +1966,34 @@ public class MyBatisTest {
 </mapper>
 ```
 
-#### 3-2-1-3 ${} 形式
+#### 3.2.1.3 ${} 形式  
 #{} 使用预编译占位符，会为参数自动添加引号，可以防止 SQL 注入，是推荐的使用方式。  
 ${} 是字符串拼接，直接将参数值拼接到 SQL 语句中，存在 SQL 注入风险。  
 
 > 注意：需要动态传入列名、排序字段等无法使用占位符的场景，才使用 ${}，且必须对传入值做好校验。  
 
-### 3-2-2 数据输入
-#### 3-2-2-1 MyBatis 总体机制概括
+### 3.2.2 数据输入  
+#### 3.2.2.1 MyBatis 总体机制概括  
 
-![](../../../03%20附件/attachments/知识附件/Java/SSM/MyBatis%20image%204e7b1b89566d2e5b.png)  
-  
-#### 3-2-2-2 概念说明
+![](../../../03%20附件/attachments/知识附件/Java/SSM/MyBatis%20image%204e7b1b89566d2e5b.png)
+
+#### 3.2.2.2 概念说明  
 这里数据输入具体是指上层方法（例如 Service 方法）调用 Mapper 接口时，数据传入的形式。  
+
 1. 简单类型：只包含一个值的数据类型。  
+
    1. 基本数据类型：int、byte、short、double。  
    2. 基本数据类型的包装类型：Integer、Character、Double。  
    3. 字符串类型：String。  
+
 2. 复杂类型：包含多个值的数据类型。  
+
    1. 实体类类型：Employee、Department。  
    2. 集合类型：List、Set、Map。  
    3. 数组类型：int[]、String[]。  
    4. 复合类型：`List<Employee>`、实体类中包含集合。  
 
-#### 3-2-2-3 单个简单类型参数
+#### 3.2.2.3 单个简单类型参数  
 Mapper 接口中抽象方法的声明：  
 
 ```java
@@ -1942,6 +2001,7 @@ Employee selectEmployee(Integer empId);
 ```
 
 SQL 语句：  
+
 ```xml
 <select id="selectEmployee" resultType="com.prokyhoof.pojo.Employee">
     SELECT emp_id empId, emp_name empName, emp_salary empSalary FROM t_emp WHERE emp_id = #{id};
@@ -1949,7 +2009,7 @@ SQL 语句：
 ```
 
 单个简单类型参数，在 #{} 中可以随意命名，但是没有必要，通常还是使用和接口方法参数同名。  
-#### 3-2-2-4 实体类类型参数
+#### 3.2.2.4 实体类类型参数  
 
 ```java
 int insertEmp(Employee employee);
@@ -1961,7 +2021,7 @@ int insertEmp(Employee employee);
 </insert>
 ```
 
-#### 3-2-2-5 零散的简单类型数据
+#### 3.2.2.5 零散的简单类型数据  
 
 ```java
 List<Employee> queryByNameAndSalary(@Param("name")String name, @Param("salary")double salary);
@@ -1975,7 +2035,7 @@ List<Employee> queryByNameAndSalary(@Param("name")String name, @Param("salary")d
 
 > 注意：当方法参数是多个时，必须使用 @Param 注解为每个参数指定名称，#{} 中才能通过该名称取值。  
 
-#### 3-2-2-6 Map 的简单类型数据
+#### 3.2.2.6 Map 的简单类型数据  
 
 ```java
 int updateEmployeeByMap(Map<String, Object> paramMap);
@@ -1988,13 +2048,14 @@ int updateEmployeeByMap(Map<String, Object> paramMap);
 ```
 
 #{} 中的 key 对应 Map 集合中的键名。  
-### 3-2-3 数据输出
-#### 3-2-3-1 输出概述
+### 3.2.3 数据输出  
+#### 3.2.3.1 输出概述  
 数据输出总体上有两种形式：  
+
 1. 增删改查操作返回的受影响行数，直接使用 int 或 long 类型接收即可。  
 2. 查询操作的查询结果。  
 
-#### 3-2-3-2 单个简单类型
+#### 3.2.3.2 单个简单类型  
 
 ``` java
 int deleteById(Integer id);
@@ -2054,7 +2115,7 @@ Double querySalaryById(Integer id);
 </settings>
 ```
 
-#### 3-2-3-3 返回 Map 类型
+#### 3.2.3.3 返回 Map 类型  
 适用于 SQL 查询返回的各个字段综合起来并不和任何一个现有的实体类对应，没法封装到实体类对象中。能够封装成实体类类型的，就不使用 Map 类型。  
 Mapper 接口的抽象方法：  
 
@@ -2072,7 +2133,7 @@ SQL 语句：
 </select>
 ```
 
-#### 3-2-3-4 返回 List 类型
+#### 3.2.3.4 返回 List 类型  
 
 ```java
 List<String> queryNameBySalary(Double salary);
@@ -2089,7 +2150,8 @@ List<Employee> queryAll();
 ```
 
 查询多条记录时，resultType 指定集合中元素的类型即可，MyBatis 会自动将结果封装为 List。  
-#### 3-2-3-5 返回主键值
+#### 3.2.3.5 返回主键值  
+
 1. 自增长类型主键：  
 
 ```java
@@ -2106,6 +2168,7 @@ int insertEmployee(Employee employee);
 ```
 
 > 注意：  
+>
 > 1. MyBatis 是将自增主键的值设置到实体类对象中，而不是以 Mapper 接口方法返回值的形式返回。  
 > 2. 而对于不支持自增型主键的数据库（例如 Oracle）或者字符串类型主键，则可以使用 selectKey 子元素：selectKey 元素将会首先运行，id 会被设置，然后插入语句会被调用。  
 
@@ -2123,25 +2186,27 @@ int insertEmployee(Employee employee);
 需要注意的是，我们将 selectKey 放在了插入语句的前面，这是因为 MySQL 在 insert 语句中只支持一个 select 子句，而 selectKey 中查询 UUID 的语句就是一个 select 子句，因此我们需要将其放在前面。  
 最后，再将 User 对象插入到 user 表中时，我们直接使用对象中的 id 属性来插入主键值。  
 使用这种方式，我们可以方便地插入 UUID 作为字符串类型主键。当然，还有其他插入方式可以使用，如使用 Java 代码生成 UUID 并在类中显示设置值等，需要根据具体场景和需求选择合适的插入方式。  
-#### 3-2-3-6 实体类属性和数据库字段的对应关系
+#### 3.2.3.6 实体类属性和数据库字段的对应关系  
+
 1. 别名对应：将字段的别名设置成和实体类属性一致。  
 2. 驼峰命名映射：开启 mapUnderscoreToCamelCase，将数据库下划线字段自动映射为驼峰属性。  
 3. resultMap 自定义映射（id、result）：resultType 按照规则自动映射，按照是否开启驼峰式映射，自己映射属性和列名，只能映射一层结构，多表查询的时候结果无法映射。  
 
-### 3-2-4 mapper XML 标签总结
+### 3.2.4 mapper XML 标签总结  
 MyBatis 的真正强大在于它的语句映射，这是它的魔力所在。由于它的异常强大，映射器的 XML 文件就显得相对简单。如果拿它跟具有相同功能的 JDBC 代码进行对比，你会立即发现省掉了将近 95% 的代码。MyBatis 致力于减少使用成本，让用户能更专注于 SQL 代码。  
+
 1. insert：映射插入语句。  
 2. update：映射更新语句。  
 3. delete：映射删除语句。  
 4. select：映射查询语句。  
 
-## 3-3 MyBatis 多表映射
-### 3-3-1 多表映射概念
+## 3.3 MyBatis 多表映射  
+### 3.3.1 多表映射概念  
 对一：属性中包含对方对象。  
 对多：属性包含对方对象集合。  
 只有真实发生多表查询时，才需要设计和修改实体类，否则不提前设计和修改实体类。  
 在查询映射的时候，只需要关注本次查询相关的属性。  
-### 3-3-2 对一映射
+### 3.3.2 对一映射  
 
 ```xml
 <mapper namespace="com.prokyhoof.mapper.OrderMapper">
@@ -2166,7 +2231,7 @@ MyBatis 的真正强大在于它的语句映射，这是它的魔力所在。由
 </mapper>
 ```
 
-### 3-3-3 对多映射
+### 3.3.3 对多映射  
 
 ```xml
 <mapper namespace="com.prokyhoof.mapper.CustomerMapper">
@@ -2203,14 +2268,14 @@ MyBatis 的真正强大在于它的语句映射，这是它的魔力所在。由
 {"rows":[[{"t":"属性","rs":1,"cs":1},{"t":"含义","rs":1,"cs":1}],[{"t":"property","rs":1,"cs":1},{"t":"Java对象中集合属性的名称","rs":1,"cs":1}],[{"t":"ofType","rs":1,"cs":1},{"t":"集合中元素的类型（即泛型类型）","rs":1,"cs":1}],[{"t":"column","rs":1,"cs":1},{"t":"传递给子查询的列","rs":1,"cs":1}]]}
 ```
 
-### 3-3-4 多表映射总结
+### 3.3.4 多表映射总结  
 
 ```vtable
 {"rows":[[{"t":"关联关系","rs":1,"cs":1},{"t":"配置项关键词","rs":1,"cs":1},{"t":"所在配置文件和具体位置","rs":1,"cs":1}],[{"t":"对一","rs":1,"cs":1},{"t":"association标签/javaType属性/property属性","rs":1,"cs":1},{"t":"Mapper配置文件中的resultMap标签内","rs":1,"cs":1}],[{"t":"对多","rs":1,"cs":1},{"t":"collection标签/ofType属性/property属性","rs":1,"cs":1},{"t":"Mapper配置文件中的resultMap标签内","rs":1,"cs":1}]]}
 ```
 
-## 3-4 MyBatis 动态语句
-### 3-4-1 if 和 where 标签
+## 3.4 MyBatis 动态语句  
+### 3.4.1 if 和 where 标签  
 
 ```xml
 <mapper namespace="com.prokyhoof.mapper.EmployeeMapper">
@@ -2231,7 +2296,7 @@ MyBatis 的真正强大在于它的语句映射，这是它的魔力所在。由
 </mapper>
 ```
 
-### 3-4-2 set 标签
+### 3.4.2 set 标签  
 
 ```xml
 <update id="updateEmployeeDynamic">
@@ -2254,8 +2319,9 @@ MyBatis 的真正强大在于它的语句映射，这是它的魔力所在。由
 </update>
 ```
 
-### 3-4-3 trim 标签
+### 3.4.3 trim 标签  
 使用 trim 标签控制条件部分两端是否包含某些字符。  
+
 1. prefix 属性：指定要动态添加的前缀。  
 2. suffix 属性：指定要动态添加的后缀。  
 3. prefixOverrides 属性：指定要动态去掉的前缀，使用"|"分隔有可能的多个值。  
@@ -2281,8 +2347,9 @@ MyBatis 的真正强大在于它的语句映射，这是它的魔力所在。由
 </select>
 ```
 
-### 3-4-4 choose/when/otherwise 标签
+### 3.4.4 choose/when/otherwise 标签  
 在多个分支条件中，仅执行一个。  
+
 1. 从上到下依次执行条件判断。  
 2. 遇到的第一个满足条件的分支会被采纳。  
 3. 被采纳分支后面的分支都将不被考虑。  
@@ -2305,8 +2372,9 @@ MyBatis 的真正强大在于它的语句映射，这是它的魔力所在。由
 </select>
 ```
 
-### 3-4-5 foreach 标签
+### 3.4.5 foreach 标签  
 collection 属性：要遍历的集合对象。MyBatis 会根据传入参数类型自动识别。  
+
 1. 如果是 List，默认用"list"。  
 2. 如果是 Array，默认用"array"。  
 3. 如果是 Map，可用 key 名。  
@@ -2338,7 +2406,7 @@ separator 属性：每次迭代之间的分隔符。
 </insert>
 ```
 
-### 3-4-6 sql 片段
+### 3.4.6 sql 片段  
 抽取重复的 SQL 片段：  
 
 ```xml
@@ -2355,8 +2423,8 @@ separator 属性：每次迭代之间的分隔符。
 <include refid="mySelectSql"/>
 ```
 
-## 3-5 MyBatis 高级扩展
-### 3-5-1 Mapper 批量映射优化
+## 3.5 MyBatis 高级扩展  
+### 3.5.1 Mapper 批量映射优化  
 当 Mapper 接口和 Mapper.xml 文件比较多时，可以在 mybatis-config.xml 中通过 package 标签批量注册 Mapper 映射文件，无需逐个配置。  
 
 ```xml
@@ -2366,16 +2434,18 @@ separator 属性：每次迭代之间的分隔符。
 ```
 
 批量注册后，要求 Mapper 接口和 Mapper.xml 文件同名且在同一个包（或类路径下的同路径）下。  
-### 3-5-2 插件和分页插件 PageHelper
-#### 3-5-2-1 插件机制和 PageHelper 插件介绍
+### 3.5.2 插件和分页插件 PageHelper  
+#### 3.5.2.1 插件机制和 PageHelper 插件介绍  
 MyBatis 的插件机制包括以下三种组件：  
+
 1. Interceptor（拦截器）：定义一个拦截方法 intercept，该方法在执行 SQL 语句、执行查询、查询结果的映射时会被调用。  
 2. Invocation（调用）：实际上是对拦截的方法的封装，封装了 Object target、Method method 和 Object[] args 这三个字段。  
 3. InterceptorChain（拦截器链）：对所有的拦截器进行管理，包含将所有的 Interceptor 链接成一个链，并在执行 SQL 语句时按顺序调用。  
 
 插件的开发非常简单，只需要实现 Interceptor 接口，并使用注解 @Intercepts 来标注需要拦截的对象和方法，然后在 MyBatis 的配置文件中添加插件即可。  
 PageHelper 是 MyBatis 中的分页插件，它提供了多种分页方式（例如 MySQL 和 Oracle 分页方式），支持多种数据库。  
-#### 3-5-2-2 PageHelper 插件使用
+#### 3.5.2.2 PageHelper 插件使用  
+
 1. pom.xml 引入依赖：  
 
 ```xml
@@ -2400,7 +2470,6 @@ PageHelper 是 MyBatis 中的分页插件，它提供了多种分页方式（例
 
 其中，com.github.pagehelper.PageInterceptor 是 PageHelper 插件的类名，helperDialect 属性用于指定数据库类型（支持多种数据库）。  
 3. 分页插件使用：  
-
 在查询方法中使用分页。  
 
 ```java
@@ -2427,17 +2496,19 @@ public void testTeacherRelationshipToMulti() {
 }
 ```
 
-### 3-5-3 逆向工程和 MyBatis 插件
-#### 3-5-3-1 ORM 思维介绍
+### 3.5.3 逆向工程和 MyBatis 插件  
+#### 3.5.3.1 ORM 思维介绍  
 ORM（Object-Relational Mapping，对象-关系映射）是一种将数据库和面向对象编程语言中的对象之间进行转换的技术，它将对象和关系数据库的概念进行映射。使用面向对象思维进行数据库操作。  
 ORM 框架通常有半自动和全自动两种方式：  
+
 1. 半自动 ORM 通常需要程序员手动编写 SQL 语句或者配置文件，将实体类和数据表进行映射，还需要手动将查询的结果集转换成实体对象。  
 2. 全自动 ORM 则是将实体类和数据表进行自动映射，使用 API 进行数据库操作时，ORM 框架会自动执行 SQL 语句并将查询结果转换成实体对象，程序员无需再手动编写 SQL 语句和转换代码。  
 
 常见的半自动 ORM 框架包括 MyBatis 等；常见的全自动 ORM 框架包含 Hibernate、Spring Data JPA、MyBatis-Plus 等。  
-#### 3-5-3-2 逆向工程
+#### 3.5.3.2 逆向工程  
 MyBatis 的逆向工程是一种自动化生成持久层代码和映射文件的工具，它可以根据数据表结构和设置的参数生成对应的实体类、Mapper.xml 文件、Mapper 接口等代码文件，简化了开发者手动生成的过程。逆向工程使开发者可以快速地构建起 DAO 层，并快速上手进行业务开发。  
 MyBatis 的逆向工程有两种方式：  
+
 1. 通过 MyBatis Generator 插件实现。  
 2. 通过 Maven 插件实现。  
 
@@ -2445,34 +2516,36 @@ MyBatis 的逆向工程有两种方式：
 
 > 注意：逆向工程只能生成单表 CRUD 的操作，多表查询依然需要我们自己编写。  
 
-#### 3-5-3-3 逆向工程插件 MyBatisX 使用
+#### 3.5.3.3 逆向工程插件 MyBatisX 使用  
 MyBatisX 是一个 MyBatis 的代码生成插件，可以通过简单的配置和操作快速生成 MyBatis Mapper、pojo 类和 Mapper.xml 文件。  
-在 IDEA 中安装 MyBatisX 插件后，在 Mapper 接口的方法上可以直接跳转到对应的 Mapper.xml 中的 SQL 语句，也可以在数据库表上右键选择 Generate MyBatis 快速生成实体类、Mapper 接口和 Mapper.xml。
-
-# 4 SpringMVC
-## 4-1 SpringMVC 简介
-### 4-1-1 介绍
+在 IDEA 中安装 MyBatisX 插件后，在 Mapper 接口的方法上可以直接跳转到对应的 Mapper.xml 中的 SQL 语句，也可以在数据库表上右键选择 Generate MyBatis 快速生成实体类、Mapper 接口和 Mapper.xml。  
+# 4 SpringMVC  
+## 4.1 SpringMVC 简介  
+### 4.1.1 介绍  
 Spring Web MVC 是基于 Servlet API 构建的原始 Web 框架，从一开始就包含在 Spring Framework 中。正式名称"Spring Web MVC"来自其源模块的名称（spring-webmvc），但它通常被称为"Spring MVC"。  
-### 4-1-2 主要作用
+### 4.1.2 主要作用  
 SSM 框架构建起单体项目的技术栈需求！其中的 SpringMVC 负责表述层（控制层）实现简化。  
+
 1. 简化前端参数接收（形参列表）。  
 2. 简化后端数据响应（返回值）。  
 
-### 4-1-3 核心组件和调用流程理解
+### 4.1.3 核心组件和调用流程理解  
 
-![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringMVC%20image%20061ff8cd304a77a6.png)  
+![](../../../03%20附件/attachments/知识附件/Java/SSM/SpringMVC%20image%20061ff8cd304a77a6.png)
 
 SpringMVC 涉及组件理解：  
+
 1. DispatcherServlet：SpringMVC 提供，我们需要使用 web.xml 配置使其生效，它是整个流程处理的核心，所有请求都经过它的处理和分发【CEO】。  
 2. HandlerMapping：SpringMVC 提供，我们需要进行 IoC 配置使其加入 IoC 容器方可生效，它内部缓存 handler（controller 方法）和 handler 访问路径数据，被 DispatcherServlet 调用，用于查找路径对应的 handler【秘书】。  
 3. HandlerAdapter：SpringMVC 提供，我们需要进行 IoC 配置使其加入 IoC 容器方可生效，它可以处理请求参数和处理响应数据，每次 DispatcherServlet 都是通过 handlerAdapter 间接调用 handler，它是 handler 和 DispatcherServlet 之间的适配器【经理】。  
 4. Handler：handler 又称处理器，它是 Controller 内部的方法简称，是由我们自己定义用来接收参数，向后调用业务，最终返回响应结果【打工人】。  
 5. ViewResolver：SpringMVC 提供，我们需要进行 IoC 配置使其加入 IoC 容器方可生效。视图解析器主要简化模板视图页面查找的，但是需要注意，前后端分离项目，后端只返回 JSON 数据，不返回页面，那就不需要视图解析器。所以，视图解析器，相对其他的组件不是必须的【财务】。  
 
-## 4-2 SpringMVC 接收数据
-### 4-2-1 访问路径设置
+## 4.2 SpringMVC 接收数据  
+### 4.2.1 访问路径设置  
 @RequestMapping 注解的作用就是将请求的 URL 地址和处理请求的方式（handler 方法）关联起来、建立映射关系。  
 SpringMVC 接收到指定的请求，就会来找到映射关系中对应的方法来处理这个请求。  
+
 1. 精准路径匹配：  
 
 在 @RequestMapping 注解指定 URL 地址时，不使用任何通配符，按照请求地址进行精确匹配。  
@@ -2501,15 +2574,17 @@ public class UserController {
 }
 ```
 
-### 4-2-2 接收参数
-#### 4-2-2-1 param 和 json 参数比较
+### 4.2.2 接收参数  
+#### 4.2.2.1 param 和 json 参数比较  
+
 1. 参数编码：param 类型的参数会被编码为 ASCII 码。JSON 类型的参数会被编码为 UTF-8。  
 2. 参数顺序：param 类型的参数没有顺序限制。JSON 类型的参数是有序的，JSON 采用键值对的形式进行传递，其中键值对是有序排列的。  
 3. 嵌套性：param 类型的参数不支持嵌套。JSON 类型的参数支持嵌套，可以传递更为复杂的数据结构。  
 4. 数据类型：param 类型的参数仅支持字符串类型、数据类型和布尔类型等简单数据类型。而 JSON 类型的参数则支持更复杂的数据类型，如数组、对象等。  
 5. 可读性：param 类型的参数格式比 JSON 类型的参数更加简单、易读。JSON 格式在传递嵌套数据结构时更加清晰易懂。  
 
-#### 4-2-2-2 param 参数接收
+#### 4.2.2.2 param 参数接收  
+
 1. 直接接值：  
 
 ```java
@@ -2539,7 +2614,7 @@ public Object paramForm(@RequestParam("name") String name, @RequestParam("stuAge
 }
 ```
 
-#### 4-2-2-3 路径参数接收
+#### 4.2.2.3 路径参数接收  
 路径传递参数是一种在 URL 路径中传递参数的方式。Spring MVC 框架提供了 @PathVariable 注解来处理路径传递参数。  
 @PathVariable 注解允许将 URL 中的占位符映射到控制器方法中的参数。  
 
@@ -2552,7 +2627,7 @@ public String getUser(@PathVariable Long id, @PathVariable String uname) {
 }
 ```
 
-#### 4-2-2-4 JSON 参数接收
+#### 4.2.2.4 JSON 参数接收  
 Spring MVC 框架使用 @RequestBody 注解来将 JSON 数据转化为 Java 对象。@RequestBody 注解表示当前方法参数的值应该从请求体中获取。  
 
 ```java
@@ -2569,7 +2644,7 @@ public class PersonController {
 ```
 
 @EnableWebMvc 注解效果等同于在 XML 配置中，可以使用 `<mvc:annotation-driven>` 元素。  
-### 4-2-3 接收 Cookie 数据
+### 4.2.3 接收 Cookie 数据  
 可以使用 @CookieValue 注解将 HTTP Cookie 的值绑定到控制器中的方法参数。  
 
 ```java
@@ -2594,8 +2669,8 @@ public class CookieController {
 }
 ```
 
-## 4-3 SpringMVC 响应数据
-### 4-3-1 handler 方法分析
+## 4.3 SpringMVC 响应数据  
+### 4.3.1 handler 方法分析  
 
 ```java
 // 一个controller的方法是控制层的一个处理器,我们称为handler
@@ -2619,11 +2694,14 @@ public Object handler(简化请求参数接收) {
 总结：请求数据接收，我们都是通过 handler 的形参列表。  
 前端数据响应，我们都是通过 handler 的 return 关键字快速处理。  
 SpringMVC 简化了参数接收和响应。  
-### 4-3-2 页面跳转控制
-#### 4-3-2-1 快速返回模板视图
+### 4.3.2 页面跳转控制  
+#### 4.3.2.1 快速返回模板视图  
+
 1. 开发模式回顾：  
+
    1. 前后端分离模式。  
    2. 混合开发模式。  
+
 2. JSP 技术：  
 
 JSP（JavaServer Pages）是一种动态网页开发技术，它是由 Sun 公司提出的一种基于 Java 技术的 Web 页面制作技术，可以在 HTML 文件中嵌入 Java 代码，使得生成动态内容的编写更加简单。  
@@ -2653,7 +2731,7 @@ JSP（JavaServer Pages）是一种动态网页开发技术，它是由 Sun 公�
 </html>
 ```
 
-#### 4-3-2-2 转发和重定向
+#### 4.3.2.2 转发和重定向  
 
 ```java
 @GetMapping("forward")
@@ -2669,8 +2747,9 @@ public String redirect() {
 }
 ```
 
-### 4-3-3 返回 JSON 数据
-#### 4-3-3-1 前置准备
+### 4.3.3 返回 JSON 数据  
+#### 4.3.3.1 前置准备  
+
 1. 导入 jackson 依赖：  
 
 ```xml
@@ -2697,12 +2776,12 @@ public class SpringMvcConfig implements WebMvcConfigurer {
 }
 ```
 
-#### 4-3-3-2 @ResponseBody
+#### 4.3.3.2 @ResponseBody  
 可以在方法上使用 @ResponseBody 注解，用于将方法返回的对象序列化为 JSON 或 XML 格式的数据，并发送给客户端。在前后端分离的项目中使用。  
 具体来说，@ResponseBody 注解可以用来表示方法或者方法返回值，表示方法的返回值是要直接返回给客户端的数据，而不是由视图解析器来解析并渲染生成响应体（ViewResolver 没用）。  
-#### 4-3-3-3 @RestController
+#### 4.3.3.3 @RestController  
 @RestController = @Controller + @ResponseBody。  
-### 4-3-4 返回静态资源处理
+### 4.3.4 返回静态资源处理  
 
 ```java
 // 开启静态资源查找
@@ -2713,18 +2792,20 @@ public void configureDefaultServletHandling(DefaultServletHandlerConfigurer conf
 }
 ```
 
-## 4-4 RESTFul 风格设计和实战
-### 4-4-1 RESTFul 风格概述
-#### 4-4-1-1 RESTFul 风格简介
+## 4.4 RESTFul 风格设计和实战  
+### 4.4.1 RESTFul 风格概述  
+#### 4.4.1.1 RESTFul 风格简介  
 RESTFul（Representational State Transfer）是一种软件架构风格，用于设计网络应用程序和服务之间的通信。它是一种基于标准 HTTP 方法的简单和轻量级的通信协议，广泛应用于现代的 Web 服务开发。  
 RESTFul 是一种基于 HTTP 和标准化的设计原则的软件架构风格，用于设计和实现可靠、可扩展和易于集成的 Web 服务和应用程序。  
-#### 4-4-1-2 RESTFul 风格特点
+#### 4.4.1.2 RESTFul 风格特点  
+
 1. 每一个 URI 代表 1 种资源（URI 是名词）。  
 2. 客户端使用 GET、POST、PUT、DELETE 4 个表示操作方式的动词对服务端资源进行操作：GET 用来获取资源，POST 用来新建资源（也可以用于更新资源），PUT 用来更新资源、DELETE 用来删除资源。  
 3. 资源的表现形式是 XML 或者 JSON。  
 4. 客户端与服务器之间的交互在请求之间是无状态的，从客户端到服务端的每个请求都必须包含理解请求所必需的信息。  
 
-#### 4-4-1-3 RESTFul 风格设计规范
+#### 4.4.1.3 RESTFul 风格设计规范  
+
 1. HTTP 协议请求方式要求：  
 
 REST 风格主张在项目设计、开发过程中，具体的操作符合 HTTP 协议定义的请求方式的语义。  
@@ -2745,7 +2826,8 @@ REST 风格下每个资源都应该有一个唯一的标识符，例如一个 UR
 总结：  
 根据接口的具体动作，选择具体的 HTTP 协议请求方式。  
 路径设计从原来携带动标识，改成名词，对应资源的唯一标识即可。  
-#### 4-4-1-4 RESTFul 风格好处
+#### 4.4.1.4 RESTFul 风格好处  
+
 1. 含蓄，安全。  
 2. 风格统一。  
 3. 无状态。  
@@ -2753,13 +2835,15 @@ REST 风格下每个资源都应该有一个唯一的标识符，例如一个 UR
 5. 简洁、优雅。  
 6. 丰富的语义。  
 
-## 4-5 SpringMVC 其他扩展
-### 4-5-1 全局异常处理机制
-#### 4-5-1-1 异常处理两种方式
+## 4.5 SpringMVC 其他扩展  
+### 4.5.1 全局异常处理机制  
+#### 4.5.1.1 异常处理两种方式  
+
 1. 编程式异常处理。  
 2. 声明式异常处理。  
 
 声明式异常处理使用 @RestControllerAdvice（或 @ControllerAdvice）和 @ExceptionHandler：  
+
 1. 声明异常处理控制器类 @RestControllerAdvice。  
 2. 创建 Handler @ExceptionHandler。  
 
@@ -2775,22 +2859,22 @@ public class GlobalExceptionHandler {
 }
 ```
 
-### 4-5-2 拦截器使用
-#### 4-5-2-1 拦截器 HandlerInterceptor
+### 4.5.2 拦截器使用  
+#### 4.5.2.1 拦截器 HandlerInterceptor  
+
 1. 重写方法 preHandle：  
 
 执行 handler 之前，调用的拦截方法。  
 编码格式设置，登录保护，权限处理。  
 参数：request 请求对象、response 响应对象、handler 调用的 handler 方法对象。  
 2. 重写方法 postHandle：  
-
 当 Handler 执行完毕后，触发的方法，没有拦截机制。  
 参数：request 请求对象、response 响应对象、handler 调用的 handler 方法对象、modelAndView 返回的视图和共享域数据对象。  
 3. 重写方法 afterCompletion：  
-
 整体处理完毕，就会调用此方法。  
 参数：request 请求对象、response 响应对象、handler 调用的 handler 方法对象、ex handler 报错的异常对象。  
 4. 多个拦截器执行顺序：  
+
    1. preHandle() 方法：SpringMVC 会把所有拦截器收集到一起，然后按照配置顺序调用各个 preHandle() 方法。  
    2. postHandle() 方法：SpringMVC 会把所有拦截器收集到一起，然后按照配置相反的顺序调用各个 postHandle() 方法。  
    3. afterCompletion() 方法：SpringMVC 会把所有拦截器收集到一起，然后按照配置相反的顺序调用各个 afterCompletion() 方法。  
@@ -2806,7 +2890,8 @@ public void addInterceptors(InterceptorRegistry registry) {
 }
 ```
 
-### 4-5-3 校验参数
+### 4.5.3 校验参数  
+
 1. 校验概述：  
 
 JSR 303 是 Java 为 Bean 数据合法性校验提供的标准框架，它已经包含在 JavaEE 6.0 标准中。  
@@ -2816,14 +2901,17 @@ JSR 303 是 Java 为 Bean 数据合法性校验提供的标准框架，它已经
 ```
 
 2. 易混总结：  
+
    1. @NotNull（包装类型不为 null）。  
    2. @NotEmpty（集合类型长度大于 0）。  
    3. @NotBlank（字符串，不为 null，且不为""字符串）。  
+
 3. 注意：  
 
 handler 中需要校验的参数都需前置加上 @Validated。  
 如果是 JSON 参数，那么还需要加上 @RequestBody。  
 捕捉错误绑定信息：  
+
 1. Handler（校验对象，BindingResult result）。  
 2. BindingResult 获取绑定错误。  
 
@@ -2838,33 +2926,37 @@ public Result save(@Validated @RequestBody Employee employee, BindingResult resu
 }
 ```
 
-# 5 SpringBoot3
-## 5-1 SpringBoot 介绍
+# 5 SpringBoot3  
+## 5.1 SpringBoot 介绍  
 SpringBoot 帮我们简单、快速地创建一个独立的、生产级别的 Spring 应用（说明：SpringBoot 底层是 Spring），大多数 SpringBoot 应用只需要编写少量配置即可快速整合 Spring 平台及第三方技术。  
 SpringBoot 的核心优势：  
+
 1. 自动配置：根据依赖自动完成大量默认配置，减少繁琐的 XML 配置。  
 2. 起步依赖：通过 starter 依赖一键引入相关功能模块及其依赖版本。  
 3. 内嵌容器：内嵌 Tomcat、Jetty 等服务器，可以打成 jar 包直接运行。  
 4. 生产就绪：提供健康检查、指标监控等生产级能力。  
 
-## 5-2 SpringBoot3 配置文件
-### 5-2-1 统一配置管理概述
+## 5.2 SpringBoot3 配置文件  
+### 5.2.1 统一配置管理概述  
 配置文件应该放置在 Spring Boot 工程的 src/main/resources 目录下，这是因为 src/main/resources 目录是 Spring Boot 默认的类路径（classpath），配置文件会被自动加载并可供应用程序访问。  
 SpringBoot 支持三种配置文件格式：application.properties、application.yaml、application.yml，三者配置效果一致，优先级为 application.properties > application.yml > application.yaml。  
 
 > 注意：  
+>
 > 1. 如果设置了 spring.profiles.active，并且和 application 有重叠属性，以 active 设置优先。  
 > 2. 如果设置了 spring.profiles.active，和 application 无重叠属性，application 设置依然生效。  
 
-## 5-3 SpringBoot3 整合 SpringMVC
-### 5-3-1 web 相关配置
+## 5.3 SpringBoot3 整合 SpringMVC  
+### 5.3.1 web 相关配置  
+
 1. server.port：指定应用程序的 HTTP 服务器端口号，默认情况下，Spring Boot 使用 8080 作为默认端口，您可以通过配置文件中设置 server.port 来更改端口号。  
 2. server.servlet.context-path：设置应用程序的上下文路径。这是应用程序在 URL 中的基本路径，默认情况下，上下文路径为空。  
 3. spring.mvc.view.prefix 和 spring.mvc.view.suffix：这两个属性用于配置视图解析器的前缀和后缀。视图解析器用于解析控制器返回的视图名称，并将其映射到实际的视图页面。spring.mvc.view.prefix 定义视图的前缀，spring.mvc.view.suffix 定义视图的后缀。  
 4. spring.resources.static.locations：配置静态资源的位置，静态资源可以是 CSS、JavaScript、图像等。默认情况下，Spring Boot 会将静态资源放在 classpath:/static 目录下。您可以通过在配置文件中配置 spring.resources.static.locations 属性来自定义静态资源的位置。  
 5. spring.http.encoding.charset 和 spring.http.encoding.enabled：这两个属性用于配置 HTTP 请求和响应的字符编码。spring.http.encoding.charset 定义字符编码的名称（例如 UTF-8），spring.http.encoding.enabled 用于启用或禁用字符编码的自动配置。  
 
-### 5-3-2 静态资源处理
+### 5.3.2 静态资源处理  
+
 1. 默认路径：classpath:/static、classpath:/public、classpath:/resources 等。  
 2. 自定义路径：  
 
@@ -2877,9 +2969,10 @@ spring:
         - file: /opt/uploads/
 ```
 
-## 5-4 SpringBoot3 整合 Druid 数据源
+## 5.4 SpringBoot3 整合 Druid 数据源  
 Druid 是阿里开源的高性能数据库连接池，自带监控和 SQL 防注入功能。  
 整合步骤：  
+
 1. 引入依赖：druid-spring-boot-3-starter（适配 SpringBoot3）或 druid-spring-boot-starter。  
 2. 配置数据源：  
 
@@ -2895,8 +2988,9 @@ spring:
 
 3. 开启监控面板：访问 /druid 可以查看 SQL 监控、连接池监控等信息。  
 
-## 5-5 SpringBoot3 整合 MyBatis
+## 5.5 SpringBoot3 整合 MyBatis  
 整合步骤：  
+
 1. 引入依赖：mybatis-spring-boot-starter（SpringBoot3 对应 mybatis-spring-boot-starter 3.x 版本）。  
 2. 配置数据源与 MyBatis：  
 
