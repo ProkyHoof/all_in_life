@@ -30,14 +30,3 @@ SORT 日期 DESC
 LIMIT 5
 ```
 
-## 1.4 🚀 [project](project_index.md)  
-
-``` dataview
-TABLE 状态, 开始日期, 截止日期, 关联知识
-FROM #项目
-SORT 状态 ASC, 开始日期 DESC
-```
-
-
-
-
